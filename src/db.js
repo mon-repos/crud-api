@@ -44,7 +44,7 @@ export function changeProduct(id, productSpec) {
 export function deleteProduct(id) {
   let targetIndex = storage.findIndex((product) => product.id === id);
   if (targetIndex < 0) {
-    return undefined;
+    return false;
   } else {
     storage.splice(targetIndex, 1);
     return true;

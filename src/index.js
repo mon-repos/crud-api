@@ -1,8 +1,13 @@
 import dotenv from "dotenv";
+import { createServer } from "./fastify.js";
 import * as db from "./db.js";
 dotenv.config();
 
 const port = process.env.PORT || 4000;
+
+const fastify = createServer();
+
+await fastify.listen({ port, host: "0.0.0.0" });
 
 /*
 let newProductA = {
