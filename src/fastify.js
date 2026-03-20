@@ -1,9 +1,25 @@
 import Fastify from "fastify";
 import * as db from "./db.js";
+import swagger from "@fastify/swagger";
+import swaggerUi from "@fastify/swagger-ui";
 
-export function createServer() {
+export async function createServer() {
   const fastify = Fastify({
     logger: true,
+  });
+
+  await fastify.register(swagger, {
+    openapi: {
+      info: {
+        title: "Products API",
+        description: "CRUD API for products",
+        version: "1.0.0",
+      },
+    },
+  });
+
+  await fastify.register(swaggerUi, {
+    routePrefix: "/docs",
   });
 
   fastify.route({

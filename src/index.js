@@ -5,7 +5,7 @@ dotenv.config();
 
 const port = process.env.PORT || 4000;
 
-const fastify = createServer();
+const fastify = await createServer();
 
 await fastify.listen({ port, host: "0.0.0.0" });
 
