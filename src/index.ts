@@ -3,7 +3,7 @@ import { createServer } from "./fastify.js";
 import * as db from "./db.js";
 dotenv.config();
 
-const port = process.env.PORT || 4000;
+const port: number = Number(process.env.PORT) || 4000;
 
 const fastify = await createServer();
 
